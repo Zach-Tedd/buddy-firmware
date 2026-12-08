@@ -20,11 +20,18 @@ after the upstream history.
 - no wake word: press **A** once to start talking. Buddy keeps listening
   between answers until the conversation goes quiet.
 - the Buddy screen (`CONFIG_BUDDY_SCREEN`, in
-  `main/boards/dfrobot/df-k10/buddy_display.cc`): dark "Glow" background,
-  Buddy's blinking face, a sound wave while listening, and the answer as
-  wrapped text that moves upwards as Buddy speaks. Fonts: Lexend and
+  `main/boards/dfrobot/df-k10/buddy_display.cc`). Every conversation follows
+  the same beats: **Welcome** (who Buddy is, what it helps with, example
+  questions), **Listening** (face and sound wave), **You asked** (the question
+  shown back while Buddy thinks), **the answer** (topic, animation, the key idea
+  in large letters and the sentence being spoken) and **what next** (the key
+  idea stays while Buddy listens again). A label at the top-right edge, next to
+  the side buttons, says what button A does on each screen. Fonts: Lexend and
   Bricolage Grotesque (SIL Open Font License, see
   `main/boards/dfrobot/df-k10/BUDDY_FONTS_LICENSE.md`).
+- asks the server for Buddy screen messages (`buddy_protocol: 2`), which
+  carry the learner's name, the subject, the answer's topic, key idea and
+  animation (`mixture`, `fraction_parts`).
 
 ## Building
 
