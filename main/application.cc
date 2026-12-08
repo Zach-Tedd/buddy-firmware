@@ -718,6 +718,13 @@ void Application::InitializeProtocol() {
             if (cJSON_IsObject(payload)) {
                 McpServer::GetInstance().ParseMessage(payload);
             }
+        } else if (strcmp(type->valuestring, "buddy") == 0) {
+            CJsonStringUniquePtr json(cJSON_PrintUnformatted(root));
+            if (json) {
+                Schedule([display, message = std::string(json.get())]() {
+                    display->SetServerScreen(message.c_str());
+                });
+            }
         } else if (strcmp(type->valuestring, "system") == 0) {
             auto command = cJSON_GetObjectItem(root, "command");
             if (cJSON_IsString(command)) {

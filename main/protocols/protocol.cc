@@ -1,12 +1,18 @@
 #include "protocol.h"
 #include "assets.h"
 
+#include <sdkconfig.h>
+
 #include <esp_log.h>
 
 #define TAG "Protocol"
 
 void Protocol::AddClientCapabilities(cJSON* root, bool include_text_font) {
     auto capability = Assets::GetInstance().text_font_capability();
+#if CONFIG_BUDDY_SCREEN
+    // Ask the Buddy server for screen messages (type "buddy").
+    cJSON_AddNumberToObject(root, "buddy_protocol", 2);
+#endif
     auto features = cJSON_AddObjectToObject(root, "features");
     if (features == nullptr) {
         return;

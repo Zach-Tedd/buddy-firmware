@@ -49,6 +49,9 @@ public:
     // physical refresh has already completed. Callers are free to ignore the result.
     virtual bool SetEmotion(const char* emotion);
     virtual void SetChatMessage(const char* role, const char* content);
+    // A screen message from the server (a "buddy" JSON object, as text).
+    // Displays that don't use them ignore them.
+    virtual void SetServerScreen(const char* json) {}
     // Remove a matching message without clearing newer content, when supported.
     virtual void RemoveChatMessage(const char* role, const char* content) {}
     virtual void ClearChatMessages();
