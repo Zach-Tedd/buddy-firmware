@@ -976,6 +976,14 @@ config JC4827W543_EXTERNAL_AMP
         what a stock unit uses. Enable this only if you drive an external I2S
         amplifier from the expansion headers instead.
 
+config BUDDY_SCREEN
+    bool "Buddy screen design (DF-K10)"
+    depends on BOARD_TYPE_DF_K10 && USE_DEFAULT_MESSAGE_STYLE
+    default n
+    help
+        Shows the Buddy screen on the DFRobot K10: Buddy's face, a sound wave
+        while listening, and the answer as wrapped text that moves upwards.
+
 config USE_MULTILINE_CHAT_MESSAGE
     bool "Use multiline chat message display (default mode only)"
     depends on USE_DEFAULT_MESSAGE_STYLE

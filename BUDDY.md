@@ -19,6 +19,12 @@ after the upstream history.
 - English interface (`en-US`);
 - no wake word: press **A** once to start talking. Buddy keeps listening
   between answers until the conversation goes quiet.
+- the Buddy screen (`CONFIG_BUDDY_SCREEN`, in
+  `main/boards/dfrobot/df-k10/buddy_display.cc`): dark "Glow" background,
+  Buddy's blinking face, a sound wave while listening, and the answer as
+  wrapped text that moves upwards as Buddy speaks. Fonts: Lexend and
+  Bricolage Grotesque (SIL Open Font License, see
+  `main/boards/dfrobot/df-k10/BUDDY_FONTS_LICENSE.md`).
 
 ## Building
 
